@@ -4,21 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useFocusEffect } from 'expo-router'
 import { useArtifactContext } from '@/context/ArtifactContext'
 import { useSessionContext } from '@/context/SessionContext'
-import { useTheme } from '@/context/ThemeContext'
-import ArtifactCard from '@/components/canvas/ArtifactCard'
-import ArtifactViewer from '@/components/canvas/ArtifactViewer'
-import EmptyCanvas from '@/components/canvas/EmptyCanvas'
-import type { Artifact } from '@/types/artifact'
-
-export default function CanvasTab() {
-  const { artifacts, clearUnread } = useArtifactContext()
-  const { activeSessionId } = useSessionContext()
-  const { colors } = useTheme()
-  const [selected, setSelected] = useState<Artifact | null>(null)
-
-  // Clear badge whenever this tab gains focus
-  useFocusEffect(
-    useCallback(() => {
+import { use
       clearUnread()
     }, [clearUnread]),
   )
